@@ -7,3 +7,17 @@ trial_index,timestamp,trial_name,split,version,overrides,stages,episodes,env_ste
 5,2027-01-01T12:00:24+00:00,guard_v2,dev,guard,{},all,12,348490,2082153,76,58265,52490,64420,7.5,0.5,0e6f82efe6,"guard under ball, held-ball fix, stricter young tracks"
 6,2027-01-01T12:00:56+00:00,final_v2_crash,dev,final,{},all,12,360000,2442153,88,,,,,,de6b7294fa,"FAILED: AttributeError, flight is None when a snapped track first appears mid-air at age>3. No scores; env_steps is an upper bound."
 7,2027-01-01T12:01:29+00:00,final_v3,dev,final,{},all,20,481377,2923530,108,70608.5,61440,85350,8,1,de6b7294fa,flight None fix; capsules and laser on
+8,2027-01-01T12:01:45+00:00,probe_deaths,dev,final,{},all,6,145724,3069254,114,,,,,,de6b7294fa,dump last frames before each lost life
+9,2027-01-01T12:02:51+00:00,gate_fix,dev,final,{},all,20,465186,3534440,134,71888.5,61440,85350,8,1,a30c4241b1,enter the gate only if in time; push into the wall instead of stopping in the deadband
+10,2027-01-01T12:03:41+00:00,no_retry,dev,final,{'retry': 0},all,20,465186,3999626,154,71888.5,61440,85350,8,1,a30c4241b1,ablation/scalar check around final
+11,2027-01-01T12:04:18+00:00,no_guard,dev,final,{'guard': False},all,20,460302,4459928,174,70689.5,48850,81110,7.85,0.95,a30c4241b1,ablation/scalar check around final
+12,2027-01-01T12:05:04+00:00,no_loot,dev,final,{'loot': False},all,20,572738,5032666,194,58596,53740,67140,8,1,a30c4241b1,ablation/scalar check around final
+13,2027-01-01T12:05:43+00:00,no_laser,dev,final,{'laser': False},all,20,563465,5596131,214,75829.5,66040,87230,8,1,a30c4241b1,ablation/scalar check around final
+14,2027-01-01T12:06:16+00:00,margin4,dev,final,{'margin': 4},all,20,482658,6078789,234,73501.5,62540,88160,8,1,a30c4241b1,ablation/scalar check around final
+15,2027-01-01T12:06:50+00:00,margin14,dev,final,{'margin': 14},all,20,472007,6550796,254,74111.5,65040,84370,8,1,a30c4241b1,ablation/scalar check around final
+16,2027-01-01T12:07:22+00:00,discount99,dev,final,{'discount': 0.99},all,20,466371,7017167,274,72357,62140,88520,8,1,a30c4241b1,ablation/scalar check around final
+17,2027-01-01T12:07:53+00:00,discount998,dev,final,{'discount': 0.998},all,20,462923,7480090,294,74075,63040,95320,8,1,a30c4241b1,ablation/scalar check around final
+18,2027-01-01T12:08:50+00:00,no_aim,dev,final,{'aim': False},all,20,1143117,8623207,314,61775,26580,95350,5.4,0.25,a30c4241b1,ablation/scalar check around final
+19,2027-01-01T12:09:25+00:00,retry_counted,dev,final,{},all,20,464949,9088156,334,73630.5,62440,85350,8,1,c7122b7032,count repeated shots; previously the counter was never incremented (dead code)
+20,2027-01-01T12:10:17+00:00,lookahead,dev,final,"{'lookahead': True, 'retry': 0}",all,20,482530,9570686,354,72488.5,61340,89450,8,1,c7122b7032,second-return lookahead when a return breaks nothing
+21,2027-01-01T12:11:14+00:00,simplified,dev,final,{},all,20,465186,10035872,374,71888.5,61440,85350,8,1,48521edabe,removed retry and lookahead; must equal trial 9

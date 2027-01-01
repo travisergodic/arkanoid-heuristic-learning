@@ -18,7 +18,6 @@ class Config:
     track: bool = True  # model-based landing point; off = chase/intercept baselines
     intercept: bool = True
     aim: bool = True  # choose which paddle segment to hit with
-    retry: float = 0.5  # cost of repeating a shot that broke nothing new
     guard: bool = True  # wait under the ball rather than at a far landing point
     loot: bool = True  # fetch capsules when there is time to get back
     laser: bool = True
@@ -30,8 +29,7 @@ VERSIONS: dict[str, dict] = {
     "chase": dict(track=False, intercept=False),
     "intercept": dict(track=False),
     "track": dict(aim=False, guard=False, loot=False, laser=False),
-    "aim": dict(retry=0.0, guard=False, loot=False, laser=False),
-    "retry": dict(guard=False, loot=False, laser=False),
+    "aim": dict(guard=False, loot=False, laser=False),
     "guard": dict(loot=False, laser=False),
     "loot": dict(laser=False),
     "final": dict(),
@@ -46,8 +44,6 @@ class Policy:
     def reset(self) -> None:
         self._vision = Vision()
         self._tracks: list[Track] = []
-        self._tried: dict[tuple[int, int], int] = {}
-        self._left = -1
         self._prev: tuple[float, float] | None = None
         self._release: tuple[float, float] | None = None  # held offset, paddle x to fire from
 
@@ -55,19 +51,15 @@ class Policy:
         s = self._vision(obs)
         if not self.cfg.track:
             return self._baseline(s, step)
-        left = int(((s.bricks != EMPTY) & (s.bricks != SOLID)).sum())
-        if left != self._left:
-            self._left = left
-            self._tried.clear()
         self._wall = flatten(s.bricks)
         self._update_tracks(s)
-        if s.gate:
-            return self._steer(s, RIGHT)
         held = [t for t in self._tracks if t.still >= 2]
         if held:
             return FIRE if len(s.balls) > 1 else self._serve(s, held[0])
         self._release = None
         target, wait, ball_x = self._ball_goal(s)
+        if s.gate and (RIGHT - s.half - s.paddle) / PADDLE_SPEED + 1 < wait:
+            return MOVE_RIGHT  # push into the wall; stopping within the deadband misses the gate
         slack = wait - self.cfg.margin
         goal = target
         if self.cfg.guard:
@@ -142,8 +134,7 @@ class Policy:
 
     def _value(self, x: float, k: int, speed: float, wall) -> float:
         out = trace(x, CONTACT_Y - 1, *launch(speed, k), wall)
-        gain = sum(self.cfg.discount**h for h in out.hits)
-        return gain - self.cfg.retry * self._tried.get((round(x / 4), k), 0)
+        return sum(self.cfg.discount**h for h in out.hits)
 
     # ---- held balls --------------------------------------------------------------
     def _serve(self, s: Scene, ball: Track) -> int:

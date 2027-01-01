@@ -2,14 +2,14 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
-
 import numpy as np
 
-LEFT, RIGHT, TOP = 8, 184, 8
+from .physics import Physics
+from .world import HARD, HOUSE, SOFT, SOLID, Scene
+
+LEFT, RIGHT = HOUSE.left, HOUSE.right
 PADDLE_ROWS = (212, 217)  # a 4px ball cannot hide both
-COLS, ROWS, CELL_W, CELL_H, GRID_Y = 11, 12, 16, 8, 24
-EMPTY, SOFT, HARD, SOLID = 0, 1, 2, 3  # one hit, several hits, unbreakable
+COLS, ROWS, CELL_W, CELL_H, GRID_Y = HOUSE.cols, HOUSE.rows, HOUSE.cell_w, HOUSE.cell_h, HOUSE.grid_y
 
 
 def _code(r: int, g: int, b: int) -> int:
@@ -36,25 +36,16 @@ _PY = (GRID_Y + CELL_H * np.arange(ROWS)[:, None, None] + np.array([1, 1, 5, 5])
 _PX = (LEFT + CELL_W * np.arange(COLS)[None, :, None] + np.array([1, 13, 1, 13]))
 
 
-@dataclass
-class Scene:
-    balls: list[tuple[float, float]] = field(default_factory=list)
-    paddle: float = 96.0
-    half: float = 8.0
-    power: str = ""
-    capsule: tuple[str, float, float] | None = None
-    enemies: list[tuple[float, float]] = field(default_factory=list)
-    gate: bool = False
-    bricks: np.ndarray = field(default_factory=lambda: np.zeros((ROWS, COLS), np.uint8))
-
-
 class Vision:
+    world = HOUSE
+    physics = Physics
+
     def __init__(self) -> None:
         self._bricks = np.zeros((ROWS, COLS), np.uint8)
         self._wall = b""
 
     def __call__(self, obs: np.ndarray) -> Scene:
-        scene = Scene(bricks=self._read_bricks(obs), balls=self._read_balls(obs))
+        scene = Scene(self._read_bricks(obs), self._read_balls(obs), paddle=96.0, half=8.0)
         for row in obs[PADDLE_ROWS, LEFT:RIGHT] @ _WEIGHTS:
             for code, power in _PADDLES.items():
                 xs = np.flatnonzero(row == code)

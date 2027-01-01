@@ -14,10 +14,11 @@ PACKAGE = Path(arkanoid_hl.__file__).parent
 
 
 def test_policy_never_imports_the_game():
-    for name in ("policy.py", "physics.py", "vision.py"):
+    for name in ("policy.py", "world.py", "physics.py", "vision.py", "physics_wkeeling.py", "vision_wkeeling.py"):
         for node in ast.walk(ast.parse((PACKAGE / name).read_text())):
             if isinstance(node, ast.ImportFrom):
-                assert node.module not in ("env", "levels"), name
+                assert node.module not in ("env", "levels", "env_wkeeling"), name
+                assert not node.module.startswith("arkanoid."), name
 
 
 @pytest.mark.parametrize("power", ["", "E"])

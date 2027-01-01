@@ -3,22 +3,26 @@
 import numpy as np
 
 from arkanoid_hl.env import ArkanoidEnv, Ball
-from arkanoid_hl.physics import CONTACT_Y, flatten, launch, trace
+from arkanoid_hl.physics import Physics
 from arkanoid_hl.vision import Vision
+from arkanoid_hl.world import HOUSE
+
+CONTACT_Y = HOUSE.contact_y
 
 
 def test_trace_predicts_landing():
     errors = []
+    physics = Physics(HOUSE)
     for stage in range(8):
         for k in range(6):
             for x in (30.0, 77.0, 140.0):
                 env = ArkanoidEnv(stages=[stage])
                 obs, _ = env.reset(0)
                 env._rng.random = lambda: 0.99  # no enemies, no capsules
-                vx, vy = launch(3.0, k)
+                vx, vy = physics.launch(3.0, k)
                 env._speed, env._hits = 3.0, -10_000
                 env._balls = [Ball(x, CONTACT_Y - 1, vx, vy)]
-                out = trace(x, CONTACT_Y - 1, vx, vy, flatten(Vision()(obs).bricks))
+                out = physics.trace(x, CONTACT_Y - 1, vx, vy, physics.flatten(Vision()(obs).bricks))
                 if out.t >= 500:
                     continue
                 env._px = 24.0 if out.x > 96 else 168.0  # keep out of the way

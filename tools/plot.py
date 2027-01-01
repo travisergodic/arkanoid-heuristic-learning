@@ -1,4 +1,6 @@
-"""Draw results/sample_efficiency.png from the trial log: python -m tools.plot"""
+"""Draw one learning curve per game from the trial log: python -m tools.plot"""
+
+from itertools import accumulate
 
 import matplotlib
 
@@ -8,11 +10,15 @@ import matplotlib.pyplot as plt
 from arkanoid_hl import ledger
 
 
-def main() -> None:
-    rows = [r for r in ledger.read() if r.get("per_episode") and r["split"] == "dev" and r["stages"] == "all"]
-    steps = [r["cumulative_env_steps"] / 1e6 for r in rows]
+def draw(version: str, stages: int, name: str) -> None:
+    trials = [r for r in ledger.read() if r.get("env", "arkanoid-hl-v1") == version]
+    total = accumulate(r["env_steps"] / 1e6 for r in trials)
+    shown = [(r, t) for r, t in zip(trials, total, strict=True)
+             if r.get("per_episode") and r["split"] == "dev" and r["stages"] == "all"]  # fmt: skip
+    rows, steps = zip(*shown, strict=True)
     fig, axes = plt.subplots(1, 2, figsize=(10, 3.6), constrained_layout=True)
-    for ax, key, label in zip(axes, ("cleared_mean", "score_mean"), ("Stages cleared (of 8)", "Score"), strict=True):
+    titles = f"Stages cleared (of {stages})", "Score"
+    for ax, key, label in zip(axes, ("cleared_mean", "score_mean"), titles, strict=True):
         values = [r[key] for r in rows]
         best = [max(values[: i + 1]) for i in range(len(values))]
         ax.step(steps, best, where="post", color="#2a78d6", lw=2, label="Best so far")
@@ -23,7 +29,12 @@ def main() -> None:
         ax.grid(axis="y", color="#e1e0d9", lw=0.8)
         ax.spines[["top", "right"]].set_visible(False)
     axes[0].legend(frameon=False, loc="lower right")
-    fig.savefig(ledger.ROOT / "results" / "sample_efficiency.png", dpi=160)
+    fig.savefig(ledger.ROOT / "results" / name, dpi=160)
+
+
+def main() -> None:
+    draw("arkanoid-hl-v1", 8, "sample_efficiency.png")
+    draw("wkeeling-v1", 5, "sample_efficiency_wkeeling.png")
 
 
 if __name__ == "__main__":

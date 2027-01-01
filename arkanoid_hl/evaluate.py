@@ -11,16 +11,25 @@ from concurrent.futures import ProcessPoolExecutor
 from functools import partial
 from statistics import mean
 
+from . import env as house
+from . import env_wkeeling as wkeeling
 from . import ledger
-from .env import ENV_VERSION, MAX_FRAMES, ArkanoidEnv
 from .policy import VERSIONS, Policy
+from .vision import Vision
+from .vision_wkeeling import WkeelingVision
 
+MAX_FRAMES = house.MAX_FRAMES
+GAMES = {
+    "house": (house.ArkanoidEnv, Vision, house.ENV_VERSION),
+    "wkeeling": (wkeeling.WkeelingEnv, WkeelingVision, wkeeling.ENV_VERSION),
+}
 SPLITS = {"dev": range(0, 20), "holdout": range(1000, 1050)}
 
 
-def play(seed: int, version: str, overrides: dict, stages=None, max_frames=MAX_FRAMES) -> dict:
-    env = ArkanoidEnv(stages=stages, max_frames=max_frames)
-    policy = Policy(version, **overrides)
+def play(seed: int, version: str, overrides: dict, stages=None, max_frames=MAX_FRAMES, game="house") -> dict:
+    make, vision, _ = GAMES[game]
+    env = make(stages=stages, max_frames=max_frames)
+    policy = Policy(version, vision, **overrides)
     obs, info = env.reset(seed=seed)
     done = cut = False
     deaths, clears = [], []
@@ -34,14 +43,15 @@ def play(seed: int, version: str, overrides: dict, stages=None, max_frames=MAX_F
     return {"seed": seed, **info, "timeout": cut, "deaths": deaths, "clears": clears}
 
 
-def evaluate(version, overrides, seeds, stages=None, max_frames=MAX_FRAMES) -> list[dict]:
-    job = partial(play, version=version, overrides=overrides, stages=stages, max_frames=max_frames)
+def evaluate(version, overrides, seeds, stages=None, max_frames=MAX_FRAMES, game="house") -> list[dict]:
+    job = partial(play, version=version, overrides=overrides, stages=stages, max_frames=max_frames, game=game)
     with ProcessPoolExecutor() as pool:
         return list(pool.map(job, seeds))
 
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--game", default="house", choices=[*GAMES])
     p.add_argument("--version", default="final", choices=[*VERSIONS])
     p.add_argument("--set", default="{}", help='JSON config overrides, e.g. {"lead": 2}')
     p.add_argument("--split", default="dev", choices=[*SPLITS])
@@ -57,14 +67,14 @@ def main() -> None:
         p.error("holdout is for frozen versions only; tune on dev")
     seeds = SPLITS[a.split][: a.episodes]
     stages = [a.stage - 1] if a.stage else None
-    runs = evaluate(a.version, overrides, seeds, stages, a.max_frames)
+    runs = evaluate(a.version, overrides, seeds, stages, a.max_frames, a.game)
     for r in runs:
         end = "WIN" if r["won"] else "timeout" if r["timeout"] else "dead"
         print(f"{r['seed']:5d} {end:8s}cleared={r['cleared']} score={r['score']:7d} "
               f"frames={r['frame']:6d} left={r['bricks']:3d} deaths={r['deaths']}")  # fmt: skip
     scores = [r["score"] for r in runs]
     row = ledger.append({
-        "env": ENV_VERSION, "trial_name": a.name, "split": a.split, "version": a.version,
+        "env": GAMES[a.game][2], "trial_name": a.name, "split": a.split, "version": a.version,
         "overrides": overrides, "stages": a.stage or "all", "episodes": len(runs),
         "env_steps": sum(r["frame"] for r in runs), "score_mean": round(mean(scores), 1),
         "score_min": min(scores), "score_max": max(scores),

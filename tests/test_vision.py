@@ -5,7 +5,8 @@ import random
 import numpy as np
 
 from arkanoid_hl.env import ArkanoidEnv
-from arkanoid_hl.vision import EMPTY, HARD, SOFT, SOLID, Vision
+from arkanoid_hl.vision import Vision
+from arkanoid_hl.world import EMPTY, HARD, SOFT, SOLID
 
 KINDS = {".": EMPTY, "S": HARD, "G": SOLID}
 

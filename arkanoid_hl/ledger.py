@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TRIALS = ROOT / "results" / "trials.jsonl"
 SUMMARY = ROOT / "results" / "summary.csv"
 COLUMNS = (
-    "trial_index", "timestamp", "trial_name", "split", "version", "overrides", "stages", "episodes",
+    "trial_index", "timestamp", "env", "trial_name", "split", "version", "overrides", "stages", "episodes",
     "env_steps", "cumulative_env_steps", "cumulative_episodes", "score_mean", "score_min",
     "score_max", "cleared_mean", "win_rate", "code_id", "notes",
 )  # fmt: skip

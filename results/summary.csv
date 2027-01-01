@@ -1,28 +1,53 @@
-trial_index,timestamp,trial_name,split,version,overrides,stages,episodes,env_steps,cumulative_env_steps,cumulative_episodes,score_mean,score_min,score_max,cleared_mean,win_rate,code_id,notes
-0,2027-01-01T11:54:59+00:00,chase,dev,chase,{},all,20,584096,584096,20,27936,17960,46110,2.75,0,c6fd475313,baseline
-1,2027-01-01T11:55:32+00:00,intercept,dev,intercept,{},all,20,600000,1184096,40,25158,17920,64020,2.25,0,c6fd475313,baseline
-2,2027-01-01T11:57:49+00:00,track,dev,track,{},all,8,240000,1424096,48,23932.5,18650,33090,2.375,0,7c3d73827c,first run of track
-3,2027-01-01T11:58:30+00:00,aim,dev,aim,{},all,8,213567,1637663,56,48887.5,16580,63370,6.25,0.375,7c3d73827c,first run of aim
-4,2027-01-01T11:59:04+00:00,probe_deaths,dev,aim,{},all,8,96000,1733663,64,,,,,,7c3d73827c,dump last frames before each lost life
-5,2027-01-01T12:00:24+00:00,guard_v2,dev,guard,{},all,12,348490,2082153,76,58265,52490,64420,7.5,0.5,0e6f82efe6,"guard under ball, held-ball fix, stricter young tracks"
-6,2027-01-01T12:00:56+00:00,final_v2_crash,dev,final,{},all,12,360000,2442153,88,,,,,,de6b7294fa,"FAILED: AttributeError, flight is None when a snapped track first appears mid-air at age>3. No scores; env_steps is an upper bound."
-7,2027-01-01T12:01:29+00:00,final_v3,dev,final,{},all,20,481377,2923530,108,70608.5,61440,85350,8,1,de6b7294fa,flight None fix; capsules and laser on
-8,2027-01-01T12:01:45+00:00,probe_deaths,dev,final,{},all,6,145724,3069254,114,,,,,,de6b7294fa,dump last frames before each lost life
-9,2027-01-01T12:02:51+00:00,gate_fix,dev,final,{},all,20,465186,3534440,134,71888.5,61440,85350,8,1,a30c4241b1,enter the gate only if in time; push into the wall instead of stopping in the deadband
-10,2027-01-01T12:03:41+00:00,no_retry,dev,final,{'retry': 0},all,20,465186,3999626,154,71888.5,61440,85350,8,1,a30c4241b1,ablation/scalar check around final
-11,2027-01-01T12:04:18+00:00,no_guard,dev,final,{'guard': False},all,20,460302,4459928,174,70689.5,48850,81110,7.85,0.95,a30c4241b1,ablation/scalar check around final
-12,2027-01-01T12:05:04+00:00,no_loot,dev,final,{'loot': False},all,20,572738,5032666,194,58596,53740,67140,8,1,a30c4241b1,ablation/scalar check around final
-13,2027-01-01T12:05:43+00:00,no_laser,dev,final,{'laser': False},all,20,563465,5596131,214,75829.5,66040,87230,8,1,a30c4241b1,ablation/scalar check around final
-14,2027-01-01T12:06:16+00:00,margin4,dev,final,{'margin': 4},all,20,482658,6078789,234,73501.5,62540,88160,8,1,a30c4241b1,ablation/scalar check around final
-15,2027-01-01T12:06:50+00:00,margin14,dev,final,{'margin': 14},all,20,472007,6550796,254,74111.5,65040,84370,8,1,a30c4241b1,ablation/scalar check around final
-16,2027-01-01T12:07:22+00:00,discount99,dev,final,{'discount': 0.99},all,20,466371,7017167,274,72357,62140,88520,8,1,a30c4241b1,ablation/scalar check around final
-17,2027-01-01T12:07:53+00:00,discount998,dev,final,{'discount': 0.998},all,20,462923,7480090,294,74075,63040,95320,8,1,a30c4241b1,ablation/scalar check around final
-18,2027-01-01T12:08:50+00:00,no_aim,dev,final,{'aim': False},all,20,1143117,8623207,314,61775,26580,95350,5.4,0.25,a30c4241b1,ablation/scalar check around final
-19,2027-01-01T12:09:25+00:00,retry_counted,dev,final,{},all,20,464949,9088156,334,73630.5,62440,85350,8,1,c7122b7032,count repeated shots; previously the counter was never incremented (dead code)
-20,2027-01-01T12:10:17+00:00,lookahead,dev,final,"{'lookahead': True, 'retry': 0}",all,20,482530,9570686,354,72488.5,61340,89450,8,1,c7122b7032,second-return lookahead when a return breaks nothing
-21,2027-01-01T12:11:14+00:00,simplified,dev,final,{},all,20,465186,10035872,374,71888.5,61440,85350,8,1,48521edabe,removed retry and lookahead; must equal trial 9
-22,2027-01-01T12:12:40+00:00,holdout_final,holdout,final,{},all,50,1214121,11249993,424,71893.8,58040,89800,8,1,48521edabe,"frozen code, 50 unseen seeds, run once"
-23,2027-01-01T12:14:19+00:00,holdout_guard,holdout,guard,{},all,50,1516950,12766943,474,60819.2,51840,80440,8,1,48521edabe,"frozen code, 50 unseen seeds, run once"
-24,2027-01-01T12:15:55+00:00,holdout_aim,holdout,aim,{},all,50,1452731,14219674,524,59815.6,34270,75030,7.82,0.92,48521edabe,"frozen code, 50 unseen seeds, run once"
-25,2027-01-01T12:17:25+00:00,holdout_chase,holdout,chase,{},all,50,2365298,16584972,574,52450.8,19630,75020,5.84,0.4,48521edabe,"frozen code, 50 unseen seeds, run once"
-26,2027-01-01T12:20:13+00:00,holdout_intercept,holdout,intercept,{},all,50,4275370,20860342,624,69597.4,33910,85680,7.48,0.78,48521edabe,"frozen code, 50 unseen seeds, run once"
+trial_index,timestamp,env,trial_name,split,version,overrides,stages,episodes,env_steps,cumulative_env_steps,cumulative_episodes,score_mean,score_min,score_max,cleared_mean,win_rate,code_id,notes
+0,2027-01-01T11:54:59+00:00,arkanoid-hl-v1,chase,dev,chase,{},all,20,584096,584096,20,27936,17960,46110,2.75,0,c6fd475313,baseline
+1,2027-01-01T11:55:32+00:00,arkanoid-hl-v1,intercept,dev,intercept,{},all,20,600000,1184096,40,25158,17920,64020,2.25,0,c6fd475313,baseline
+2,2027-01-01T11:57:49+00:00,arkanoid-hl-v1,track,dev,track,{},all,8,240000,1424096,48,23932.5,18650,33090,2.375,0,7c3d73827c,first run of track
+3,2027-01-01T11:58:30+00:00,arkanoid-hl-v1,aim,dev,aim,{},all,8,213567,1637663,56,48887.5,16580,63370,6.25,0.375,7c3d73827c,first run of aim
+4,2027-01-01T11:59:04+00:00,,probe_deaths,dev,aim,{},all,8,96000,1733663,64,,,,,,7c3d73827c,dump last frames before each lost life
+5,2027-01-01T12:00:24+00:00,arkanoid-hl-v1,guard_v2,dev,guard,{},all,12,348490,2082153,76,58265,52490,64420,7.5,0.5,0e6f82efe6,"guard under ball, held-ball fix, stricter young tracks"
+6,2027-01-01T12:00:56+00:00,,final_v2_crash,dev,final,{},all,12,360000,2442153,88,,,,,,de6b7294fa,"FAILED: AttributeError, flight is None when a snapped track first appears mid-air at age>3. No scores; env_steps is an upper bound."
+7,2027-01-01T12:01:29+00:00,arkanoid-hl-v1,final_v3,dev,final,{},all,20,481377,2923530,108,70608.5,61440,85350,8,1,de6b7294fa,flight None fix; capsules and laser on
+8,2027-01-01T12:01:45+00:00,,probe_deaths,dev,final,{},all,6,145724,3069254,114,,,,,,de6b7294fa,dump last frames before each lost life
+9,2027-01-01T12:02:51+00:00,arkanoid-hl-v1,gate_fix,dev,final,{},all,20,465186,3534440,134,71888.5,61440,85350,8,1,a30c4241b1,enter the gate only if in time; push into the wall instead of stopping in the deadband
+10,2027-01-01T12:03:41+00:00,arkanoid-hl-v1,no_retry,dev,final,{'retry': 0},all,20,465186,3999626,154,71888.5,61440,85350,8,1,a30c4241b1,ablation/scalar check around final
+11,2027-01-01T12:04:18+00:00,arkanoid-hl-v1,no_guard,dev,final,{'guard': False},all,20,460302,4459928,174,70689.5,48850,81110,7.85,0.95,a30c4241b1,ablation/scalar check around final
+12,2027-01-01T12:05:04+00:00,arkanoid-hl-v1,no_loot,dev,final,{'loot': False},all,20,572738,5032666,194,58596,53740,67140,8,1,a30c4241b1,ablation/scalar check around final
+13,2027-01-01T12:05:43+00:00,arkanoid-hl-v1,no_laser,dev,final,{'laser': False},all,20,563465,5596131,214,75829.5,66040,87230,8,1,a30c4241b1,ablation/scalar check around final
+14,2027-01-01T12:06:16+00:00,arkanoid-hl-v1,margin4,dev,final,{'margin': 4},all,20,482658,6078789,234,73501.5,62540,88160,8,1,a30c4241b1,ablation/scalar check around final
+15,2027-01-01T12:06:50+00:00,arkanoid-hl-v1,margin14,dev,final,{'margin': 14},all,20,472007,6550796,254,74111.5,65040,84370,8,1,a30c4241b1,ablation/scalar check around final
+16,2027-01-01T12:07:22+00:00,arkanoid-hl-v1,discount99,dev,final,{'discount': 0.99},all,20,466371,7017167,274,72357,62140,88520,8,1,a30c4241b1,ablation/scalar check around final
+17,2027-01-01T12:07:53+00:00,arkanoid-hl-v1,discount998,dev,final,{'discount': 0.998},all,20,462923,7480090,294,74075,63040,95320,8,1,a30c4241b1,ablation/scalar check around final
+18,2027-01-01T12:08:50+00:00,arkanoid-hl-v1,no_aim,dev,final,{'aim': False},all,20,1143117,8623207,314,61775,26580,95350,5.4,0.25,a30c4241b1,ablation/scalar check around final
+19,2027-01-01T12:09:25+00:00,arkanoid-hl-v1,retry_counted,dev,final,{},all,20,464949,9088156,334,73630.5,62440,85350,8,1,c7122b7032,count repeated shots; previously the counter was never incremented (dead code)
+20,2027-01-01T12:10:17+00:00,arkanoid-hl-v1,lookahead,dev,final,"{'lookahead': True, 'retry': 0}",all,20,482530,9570686,354,72488.5,61340,89450,8,1,c7122b7032,second-return lookahead when a return breaks nothing
+21,2027-01-01T12:11:14+00:00,arkanoid-hl-v1,simplified,dev,final,{},all,20,465186,10035872,374,71888.5,61440,85350,8,1,48521edabe,removed retry and lookahead; must equal trial 9
+22,2027-01-01T12:12:40+00:00,arkanoid-hl-v1,holdout_final,holdout,final,{},all,50,1214121,11249993,424,71893.8,58040,89800,8,1,48521edabe,"frozen code, 50 unseen seeds, run once"
+23,2027-01-01T12:14:19+00:00,arkanoid-hl-v1,holdout_guard,holdout,guard,{},all,50,1516950,12766943,474,60819.2,51840,80440,8,1,48521edabe,"frozen code, 50 unseen seeds, run once"
+24,2027-01-01T12:15:55+00:00,arkanoid-hl-v1,holdout_aim,holdout,aim,{},all,50,1452731,14219674,524,59815.6,34270,75030,7.82,0.92,48521edabe,"frozen code, 50 unseen seeds, run once"
+25,2027-01-01T12:17:25+00:00,arkanoid-hl-v1,holdout_chase,holdout,chase,{},all,50,2365298,16584972,574,52450.8,19630,75020,5.84,0.4,48521edabe,"frozen code, 50 unseen seeds, run once"
+26,2027-01-01T12:20:13+00:00,arkanoid-hl-v1,holdout_intercept,holdout,intercept,{},all,50,4275370,20860342,624,69597.4,33910,85680,7.48,0.78,48521edabe,"frozen code, 50 unseen seeds, run once"
+27,2027-01-01T12:53:26+00:00,wkeeling-v1,wk_probes,dev,-,{},all,40,129080,20989422,664,,,,,,db30ca4b62,"screenshots, vision check against true state, paddle/ball physics measured from pixels"
+28,2027-01-01T12:55:03+00:00,wkeeling-v1,wk_zero_final,dev,final,{},all,8,160000,21149422,672,14426.2,320,30950,0.5,0,db30ca4b62,"zero transfer: geometry only, bounce angles still from the house game"
+29,2027-01-01T12:56:00+00:00,wkeeling-v1,wk_zero_chase,dev,chase,{},all,8,160000,21309422,680,27482.5,4300,43490,1.125,0,db30ca4b62,"zero transfer: geometry only, bounce angles still from the house game"
+30,2027-01-01T12:56:54+00:00,wkeeling-v1,wk_zero_intercept,dev,intercept,{},all,8,160000,21469422,688,18877.5,1220,36960,1.125,0,db30ca4b62,"zero transfer: geometry only, bounce angles still from the house game"
+31,2027-01-01T12:59:50+00:00,wkeeling-v1,wk_bounce_probe,dev,-,{},all,30,150000,21619422,718,,,,,,00c8061621,record ball and brick pixels to fit bounce rules; every bounce has a few degrees of randomness
+32,2027-01-01T13:01:37+00:00,wkeeling-v1,wk_calibrated,dev,final,{},all,8,160000,21779422,726,8922.5,320,24670,0.375,0,00c8061621,"bounce angles, segment shift and pixel-step ball model measured from frames"
+33,2027-01-01T13:03:25+00:00,wkeeling-v1,wk_match_radius,dev,final,{},all,8,160000,21939422,734,7382.5,320,27790,0.125,0,d57944e9f8,held ball moves 10px/frame with the paddle; the 9px match radius saw a new ball each time and never served
+34,2027-01-01T13:05:56+00:00,wkeeling-v1,wk_pulse_fire,dev,final,{},all,8,160000,22099422,742,41530,24660,61840,2.875,0,7ff2212769,fire acts on button release; holding it kept a caught ball forever
+35,2027-01-01T13:10:45+00:00,wkeeling-v1,wk_full_base,dev,final,{},all,20,666285,22765707,762,71438,57510,82210,5,1,7ff2212769,"same code as wk_pulse_fire, whole games"
+36,2027-01-01T13:19:29+00:00,wkeeling-v2,wk_recheck_landing,dev,final,{},all,20,755554,23521261,782,77578,54350,124020,5,1,455581b708,env v2 (fresh import per game); recheck landing near the end; coast 4 frames when the ball is hidden
+37,2027-01-01T13:28:35+00:00,wkeeling-v2,wk_paddle_sight,dev,final,{},all,20,770787,24292048,802,78602.5,63780,124610,5,1,49e177919a,paddle found despite red lines and touching enemies; paddle speed measured online (8 px from stage 3); coast 12
+38,2027-01-01T13:30:18+00:00,wkeeling-v2,wk_s3_base,dev,final,{},3,20,225735,24517783,822,10125,5800,21800,1,1,49e177919a,"stage 3 alone, before climb"
+39,2027-01-01T13:32:28+00:00,wkeeling-v2,wk_s3_climb,dev,final,{},3,20,199146,24716929,842,8975,5300,12800,1,1,87cf0a3c71,prefer the highest climb when nothing breaks
+40,2027-01-01T13:37:05+00:00,wkeeling-v2,wk_climb,dev,final,{},all,20,639223,25356152,862,72207,54190,93050,5,1,87cf0a3c71,whole games with the climb term
+41,2027-01-01T13:44:11+00:00,wkeeling-v2,wk_fold,dev,final,{},all,20,722517,26078669,882,74030,59940,123790,5,1,1f5e80bb74,follow the paddle while it folds into a laser
+42,2027-01-01T13:51:46+00:00,wkeeling-v2,wk_skip_slow,dev,final,{},all,20,659344,26738013,902,69812,46540,87860,5,1,8022ae1cdb,do not fetch the slow capsule: a 5 px ball makes every try 40% longer
+43,2027-01-01T13:57:30+00:00,wkeeling-v2,wk_final,dev,final,{},all,20,655191,27393204,922,68548,55630,87870,5,1,f1e493ca0a,slow capsule threshold 0.2
+44,2027-01-01T14:02:34+00:00,wkeeling-v2,wk_no_climb,dev,final,{'climb': 0},all,20,739045,28132249,942,72815.5,52500,114000,5,1,f1e493ca0a,ablation
+45,2027-01-01T14:11:21+00:00,wkeeling-v2,wk_no_loot,dev,final,{'loot': False},all,20,1049151,29181400,962,85180.5,34040,138660,4.7,0.9,f1e493ca0a,ablation
+46,2027-01-01T14:17:07+00:00,wkeeling-v2,wk_no_laser,dev,final,{'laser': False},all,20,878692,30060092,982,98250,79450,113450,5,1,f1e493ca0a,ablation
+47,2027-01-01T14:21:56+00:00,wkeeling-v2,wk_no_guard,dev,final,{'guard': False},all,20,700074,30760166,1002,65343.5,21850,81590,4.85,0.95,f1e493ca0a,ablation
+48,2027-01-01T14:36:13+00:00,wkeeling-v2,wk_no_aim,dev,final,{'aim': False},all,20,2160000,32920166,1022,46382,23360,69790,2,0,f1e493ca0a,ablation
+49,2027-01-01T14:38:41+00:00,wkeeling-v2,wk_house_trace_crash,dev,final,{'trace': 'house'},all,0,0,32920166,1022,,,,,,f1e493ca0a,ablation crashed: a ball that stalls for one frame has speed 0 in the env 1 model (frames not counted)
+50,2027-01-01T14:44:12+00:00,wkeeling-v2,wk_house_trace,dev,final,{'trace': 'house'},all,20,682750,33602916,1042,74875,57830,105670,5,1,f1e493ca0a,ablation: env 1 ball model instead of the pixel-step one (no climb term either; compare wk_no_climb)
+51,2027-01-01T14:50:21+00:00,wkeeling-v2,wk_simplified,dev,final,{},all,20,682750,34285666,1062,74875,57830,105670,5,1,3235310e0f,pixel-step model and climb term removed

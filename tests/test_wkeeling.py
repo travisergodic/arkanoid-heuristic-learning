@@ -52,18 +52,28 @@ def test_games_do_not_leak_into_each_other():
     assert play(7, "final", {}, max_frames=2500, game="wkeeling") == first
 
 
-def test_caught_ball_is_released():
-    # Fire acts when the button goes up: holding it kept a caught ball for 20,000 frames.
+def longest_hold(seed):
+    """Most consecutive frames a caught ball rests on the paddle, after the round intro."""
     env, policy = WkeelingEnv(max_frames=3000), Policy("final", WkeelingVision)
-    obs, info = env.reset(2)
+    obs, info = env.reset(seed)
     done = cut = False
     longest = 0
     while not (done or cut):
         action = policy(obs, info["frame"])
-        if info["frame"] > 400:  # the round intro holds the ball for 137 frames
+        if info["frame"] > 400:
             longest = max([longest, *(t.still for t in policy._tracks)])
         obs, _, done, cut, info = env.step(action)
-    assert 5 < longest < 60
+    return longest
+
+
+def test_caught_ball_is_released():
+    # Fire acts when the button goes up: holding it kept a caught ball for 20,000 frames.
+    holds = []
+    for seed in range(12):  # which seeds drop a catch capsule depends on the play
+        holds.append(longest_hold(seed))
+        if max(holds) > 5:
+            break
+    assert 5 < max(holds) < 60, holds
 
 
 @pytest.mark.parametrize("stage", [0, 1, 3, 4])

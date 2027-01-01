@@ -21,3 +21,8 @@ trial_index,timestamp,trial_name,split,version,overrides,stages,episodes,env_ste
 19,2027-01-01T12:09:25+00:00,retry_counted,dev,final,{},all,20,464949,9088156,334,73630.5,62440,85350,8,1,c7122b7032,count repeated shots; previously the counter was never incremented (dead code)
 20,2027-01-01T12:10:17+00:00,lookahead,dev,final,"{'lookahead': True, 'retry': 0}",all,20,482530,9570686,354,72488.5,61340,89450,8,1,c7122b7032,second-return lookahead when a return breaks nothing
 21,2027-01-01T12:11:14+00:00,simplified,dev,final,{},all,20,465186,10035872,374,71888.5,61440,85350,8,1,48521edabe,removed retry and lookahead; must equal trial 9
+22,2027-01-01T12:12:40+00:00,holdout_final,holdout,final,{},all,50,1214121,11249993,424,71893.8,58040,89800,8,1,48521edabe,"frozen code, 50 unseen seeds, run once"
+23,2027-01-01T12:14:19+00:00,holdout_guard,holdout,guard,{},all,50,1516950,12766943,474,60819.2,51840,80440,8,1,48521edabe,"frozen code, 50 unseen seeds, run once"
+24,2027-01-01T12:15:55+00:00,holdout_aim,holdout,aim,{},all,50,1452731,14219674,524,59815.6,34270,75030,7.82,0.92,48521edabe,"frozen code, 50 unseen seeds, run once"
+25,2027-01-01T12:17:25+00:00,holdout_chase,holdout,chase,{},all,50,2365298,16584972,574,52450.8,19630,75020,5.84,0.4,48521edabe,"frozen code, 50 unseen seeds, run once"
+26,2027-01-01T12:20:13+00:00,holdout_intercept,holdout,intercept,{},all,50,4275370,20860342,624,69597.4,33910,85680,7.48,0.78,48521edabe,"frozen code, 50 unseen seeds, run once"

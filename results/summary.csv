@@ -51,3 +51,6 @@ trial_index,timestamp,env,trial_name,split,version,overrides,stages,episodes,env
 49,2027-01-01T14:38:41+00:00,wkeeling-v2,wk_house_trace_crash,dev,final,{'trace': 'house'},all,0,0,32920166,1022,,,,,,f1e493ca0a,ablation crashed: a ball that stalls for one frame has speed 0 in the env 1 model (frames not counted)
 50,2027-01-01T14:44:12+00:00,wkeeling-v2,wk_house_trace,dev,final,{'trace': 'house'},all,20,682750,33602916,1042,74875,57830,105670,5,1,f1e493ca0a,ablation: env 1 ball model instead of the pixel-step one (no climb term either; compare wk_no_climb)
 51,2027-01-01T14:50:21+00:00,wkeeling-v2,wk_simplified,dev,final,{},all,20,682750,34285666,1062,74875,57830,105670,5,1,3235310e0f,pixel-step model and climb term removed
+52,2027-01-01T15:06:45+00:00,wkeeling-v2,wk_holdout_final,holdout,final,{},all,50,1914085,36199751,1112,78974.4,58970,132000,4.96,0.98,3235310e0f,frozen after trial 51; run once
+53,2027-01-01T15:24:41+00:00,wkeeling-v2,wk_full_chase,dev,chase,{},all,20,2160000,38359751,1132,101819.5,2210,284310,0.85,0,3235310e0f,"baseline, whole games"
+54,2027-01-01T15:38:47+00:00,wkeeling-v2,wk_full_intercept,dev,intercept,{},all,20,2160000,40519751,1152,72901,1140,294800,0.9,0,3235310e0f,"baseline, whole games"

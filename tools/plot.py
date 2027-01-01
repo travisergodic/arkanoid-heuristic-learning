@@ -10,8 +10,8 @@ import matplotlib.pyplot as plt
 from arkanoid_hl import ledger
 
 
-def draw(version: str, stages: int, name: str) -> None:
-    trials = [r for r in ledger.read() if r.get("env", "arkanoid-hl-v1") == version]
+def draw(env: str, stages: int, name: str) -> None:
+    trials = [r for r in ledger.read() if r.get("env", "arkanoid-hl-v1").startswith(env)]
     total = accumulate(r["env_steps"] / 1e6 for r in trials)
     shown = [(r, t) for r, t in zip(trials, total, strict=True)
              if r.get("per_episode") and r["split"] == "dev" and r["stages"] == "all"]  # fmt: skip
@@ -28,13 +28,13 @@ def draw(version: str, stages: int, name: str) -> None:
         ax.set_title(label, loc="left", fontsize=11)
         ax.grid(axis="y", color="#e1e0d9", lw=0.8)
         ax.spines[["top", "right"]].set_visible(False)
-    axes[0].legend(frameon=False, loc="lower right")
+    axes[0].legend(frameon=False, loc="center right")
     fig.savefig(ledger.ROOT / "results" / name, dpi=160)
 
 
 def main() -> None:
-    draw("arkanoid-hl-v1", 8, "sample_efficiency.png")
-    draw("wkeeling-v1", 5, "sample_efficiency_wkeeling.png")
+    draw("arkanoid-hl", 8, "sample_efficiency.png")
+    draw("wkeeling", 5, "sample_efficiency_wkeeling.png")
 
 
 if __name__ == "__main__":
